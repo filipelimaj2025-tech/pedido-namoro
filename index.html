@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quer namorar comigo?</title>
+<meta name="claude:search" content="Um pedido de namoro interativo em uma tela rosa. A pessoa responde Sim ou Não, e o botão Não foge quando tentam tocar nele.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#ffc8dd;color:#590d22;font-family:Montserrat,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+h1{margin:0;padding:0 20px;font-size:2rem;font-weight:800}
+button{font:600 1rem Montserrat,sans-serif;color:#590d22;background:#ffb3c1;border:3px ridge #ffdde5;padding:8px 24px;cursor:pointer;touch-action:manipulation}
+#sim{font:600 1.4rem Montserrat,sans-serif;color:#590d22;background:#ffb3c1;border:3px ridge #ffdde5;padding:12px 36px;text-decoration:none}
+#nao.solto{position:fixed;z-index:2}
+#resposta{font-size:1.2rem;font-weight:600;margin:0;padding:0 24px}
+</style>
+</head>
+<body>
+<h1>Quer namorar comigo?</h1>
+<a id="sim" target="_blank" rel="noopener">Sim</a>
+<button id="nao">Não</button>
+<p id="resposta" aria-live="polite"></p>
+<script>
+const nao = document.getElementById('nao'), sim = document.getElementById('sim');
+function fugir(e) {
+  if (e) e.preventDefault();
+  const w = nao.offsetWidth, h = nao.offsetHeight, s = sim.getBoundingClientRect();
+  let x, y, i = 0;
+  do {
+    x = 16 + Math.random() * (innerWidth - w - 32);
+    y = 60 + Math.random() * (innerHeight - h - 120);
+  } while (i++ < 50 && x < s.right + 20 && x + w > s.left - 20 && y < s.bottom + 20 && y + h > s.top - 20);
+  nao.classList.add('solto');
+  nao.style.left = x + 'px';
+  nao.style.top = y + 'px';
+}
+nao.addEventListener('pointerdown', fugir);
+nao.addEventListener('click', e => fugir(e));
+addEventListener('pointermove', e => {
+  const r = nao.getBoundingClientRect();
+  if (e.pointerType === 'mouse' && Math.abs(e.clientX - r.x - r.width / 2) < 50 && Math.abs(e.clientY - r.y - r.height / 2) < 40) fugir();
+});
+// Seu número com 55 + DDD, só dígitos.
+const NUMERO = '5571984887875';
+sim.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent('Sim! Aceito namorar com você');
+sim.addEventListener('click', () => {
+  document.getElementById('resposta').textContent = 'Meu amor, eu te amo!';
+  nao.hidden = true;
+});
+</script>
+</body>
+</html>
